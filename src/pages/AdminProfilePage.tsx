@@ -56,7 +56,7 @@ const ACCESS_MODULES = [
   },
   {
     group: 'Sistem & Keamanan',
-    desc: 'Manajemen Admin, Log Aktivitas & Webhook, Pengaturan',
+    desc: 'Manajemen Admin, Pengaturan',
     level: 'Admin Utama',
   },
 ];
@@ -394,7 +394,8 @@ export function AdminProfilePage() {
             </div>
           </Card>
 
-          {/* Card 2: Riwayat Aktivitas Admin Utama */}
+          {/* Card 2: Riwayat Aktivitas Admin Utama (Dihide sementara) */}
+          {false && (
           <Card padding="p-6 sm:p-7" className="flex flex-col gap-4">
             <div className="flex items-center justify-between gap-2">
               <h3 className="text-base font-semibold text-content-primary">
@@ -452,6 +453,7 @@ export function AdminProfilePage() {
               </button>
             </div>
           </Card>
+          )}
         </div>
 
         {/* KOLOM KANAN (5 Kolom) */}

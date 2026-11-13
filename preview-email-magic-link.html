@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="public/images/logo-transparent-vertikal.png" />
+  <title>ForgePro.id — Magic Link Email Template Preview & Generator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts Persis Web Admin: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    body {
+      background-color: #0A111C;
+      color: #F7F5F0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .font-serif-editorial {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Gold Accent Line -->
+  <div class="w-full h-1.5 bg-gradient-to-r from-[#B88E4F] via-[#D9B06F] to-[#E6C68D]"></div>
+
+  <!-- Control Toolbar (Mirip Header Web Admin) -->
+  <header class="bg-[#292F45] border-b border-white/10 px-6 py-3.5 sticky top-0 z-30 shadow-lg">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <img src="public/images/logo-horizontal.png" alt="ForgePro.id" class="h-8 object-contain" onerror="this.style.display='none'" />
+        <div class="h-5 w-[1px] bg-[#D9B06F]/40"></div>
+        <div>
+          <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#D9B06F] block">EMAIL TEMPLATE STUDIO</span>
+          <span class="text-xs text-[#CBD5E1]">Desain Magic Link Identik dengan Web Admin ForgePro.id</span>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <!-- Variant Selector -->
+        <select
+          id="variantSelect"
+          onchange="renderEmail()"
+          class="bg-[#1C273E] text-[#F7F5F0] text-xs font-medium px-3 py-2 rounded-xl border border-[#D9B06F]/40 focus:outline-none focus:border-[#D9B06F]"
+        >
+          <option value="session">Varian 1: Magic Link Akses & Unduh Foto AI (Pelanggan)</option>
+          <option value="login">Varian 2: Magic Link Login Tanpa Password (One-Click Sign In)</option>
+          <option value="admin">Varian 3: Magic Link Verifikasi Akses Admin Portal</option>
+        </select>
+
+        <!-- Theme Selector -->
+        <button
+          onclick="toggleEmailTheme()"
+          id="emailThemeBtn"
+          class="px-3.5 py-2 rounded-xl text-xs font-medium bg-[#1C273E] text-[#F7F5F0] border border-white/15 hover:border-[#D9B06F] transition flex items-center gap-1.5"
+        >
+          <span id="emailThemeIcon">🌙</span>
+          <span id="emailThemeLabel">Tema Email: Dark (#0A111C)</span>
+        </button>
+
+        <!-- Viewport Selector -->
+        <button
+          onclick="toggleViewport()"
+          id="viewportBtn"
+          class="px-3.5 py-2 rounded-xl text-xs font-medium bg-[#1C273E] text-[#CBD5E1] border border-white/15 hover:border-[#D9B06F] transition"
+        >
+          🖥️ Lebar: Desktop (600px)
+        </button>
+
+        <!-- Copy HTML Button -->
+        <button
+          onclick="copyHtmlCode()"
+          id="copyBtn"
+          class="px-4 py-2 rounded-xl text-xs font-semibold bg-[#D9B06F] hover:bg-[#E6C68D] text-[#0A111C] transition shadow-md"
+        >
+          📋 Salin Kode HTML Email
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 flex flex-col items-center">
+
+    <!-- Simulated Email Client Inbox Header -->
+    <div id="inboxWrapper" class="w-full max-w-[640px] transition-all duration-300">
+      <div class="bg-[#292F45] border border-white/10 rounded-t-2xl p-4 sm:px-6">
+        <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-[#EF4444]/80"></span>
+            <span class="w-3 h-3 rounded-full bg-[#F59E0B]/80"></span>
+            <span class="w-3 h-3 rounded-full bg-[#10B981]/80"></span>
+            <span class="text-[11px] text-[#8E9BAE] ml-2 font-medium">Pratinjau Kotak Masuk Email (Inbox Preview)</span>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#10B981]/15 text-[#10B981] border border-[#10B981]/30">
+            DKIM &amp; SPF Terverifikasi
+          </span>
+        </div>
+
+        <div class="pt-3 space-y-1.5 text-xs">
+          <div class="flex items-baseline justify-between gap-2">
+            <h2 id="inboxSubject" class="font-serif-editorial text-base sm:text-lg font-medium text-[#F7F5F0]">
+              ✦ Tautan Akses Magic Link &amp; Hasil Foto Studio AI Anda — ForgePro.id
+            </h2>
+            <span class="text-[11px] text-[#8E9BAE] shrink-0">Baru saja</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-between text-[11px] text-[#8E9BAE]">
+            <div>
+              Dari: <strong class="text-[#D9B06F]">ForgePro.id Studio</strong> &lt;no-reply@forgepro.id&gt;
+            </div>
+            <div>
+              Kepada: <span class="text-[#CBD5E1]">aditya.pratama@mail.com</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rendered Email Canvas -->
+      <div id="emailCanvasContainer" class="border-x border-b border-white/10 rounded-b-2xl overflow-hidden shadow-2xl">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let emailTheme = 'dark'; // 'dark' or 'light'
+    let viewportMode = 'desktop'; // 'desktop' or 'mobile'
+
+    const VARIANTS = {
+      session: {
+        subject: '✦ Tautan Akses Magic Link & Hasil Foto Studio AI Anda — ForgePro.id',
+        badge: '✦ TAUTAN AKSES INSTAN · MAGIC LINK',
+        title: 'Masuk & Akses Hasil Foto Jas Profesional Anda',
+        greeting: 'Halo <strong>Aditya Pratama</strong>,',
+        intro: 'Sesi pemotretan AI Anda pada paket <strong style="color:#D9B06F;">Profesional</strong> telah siap. Gunakan tombol <em>Magic Link</em> di bawah ini untuk langsung membuka ruang studio, mengunduh koleksi foto berjas Ultra-HD, atau memulihkan sesi Anda tanpa kata sandi:',
+        ctaText: 'Buka Hasil Foto & Studio AI →',
+        magicUrl: 'https://app.forgepro.id/magic-link/verify?token=fp_ml_98f7a31fa496c6d83731&slot=PRO-20261019-001',
+        detailsTitle: 'RINCIAN SESI & PAKET DIGITAL ANDA',
+        rows: [
+          ['ID Pesanan / Slot', '#FP-20261019-001'],
+          ['Paket Digital Aktif', 'Profesional (Rp99.000)'],
+          ['Gaya Jas Dipilih', 'Navy Eksekutif & Charcoal Klasik'],
+          ['Kuota Hasil Foto AI', '24 Foto Resolusi Ultra-HD'],
+        ],
+        expiry: 'Aktif selama 15 Menit',
+      },
+      login: {
+        subject: '🔑 Masuk ke Akun ForgePro.id Anda Tanpa Kata Sandi (Magic Link)',
+        badge: '✦ ONE-CLICK SIGN IN · MAGIC LINK',
+        title: 'Masuk Cepat ke Akun ForgePro.id Anda',
+        greeting: 'Halo <strong>Aditya Pratama</strong>,',
+        intro: 'Kami menerima permintaan login instan ke akun <strong style="color:#D9B06F;">ForgePro.id</strong> menggunakan alamat email ini. Klik tombol di bawah untuk langsung masuk secara otomatis tanpa perlu mengetik kata sandi:',
+        ctaText: 'Masuk ke ForgePro.id Sekarang →',
+        magicUrl: 'https://app.forgepro.id/auth/magic-login?token=fp_auth_7721e99f707fbc6817&device=android_mobile',
+        detailsTitle: 'INFORMASI PERMINTAAN LOGIN',
+        rows: [
+          ['Akun Email', 'aditya.pratama@mail.com'],
+          ['Metode Autentikasi', 'Passwordless Magic Link'],
+          ['Perangkat Peminta', 'Aplikasi Mobile ForgePro.id (Android)'],
+          ['Lokasi Waktu', 'Jakarta, Indonesia (WIB)'],
+        ],
+        expiry: 'Berlaku 10 Menit (1x Pakai)',
+      },
+      admin: {
+        subject: '🛡️ Verifikasi Magic Link Portal Admin — ForgePro.id Operations',
+        badge: '✦ PORTAL ADMIN · VERIFIKASI KEAMANAN',
+        title: 'Akses Masuk Portal Admin ForgePro.id',
+        greeting: 'Halo <strong>Andi Prasetyo (Super Admin)</strong>,',
+        intro: 'Berikut adalah tautan otorisasi khusus (<em>Admin Magic Link</em>) untuk masuk ke <strong style="color:#D9B06F;">Dashboard Operasional ForgePro.id</strong>. Tautan ini dilengkapi proteksi satu kali klik:',
+        ctaText: 'Masuk ke Dashboard Admin →',
+        magicUrl: 'https://admin.forgepro.id/auth/verify-magic?session=adm_5d6a1d4aae330c75d8491',
+        detailsTitle: 'RINCIAN OTORISASI STAF ADMIN',
+        rows: [
+          ['Email Admin', 'andi@forgepro.id'],
+          ['Peran & Hak Akses', 'Super Admin (Akses Penuh)'],
+          ['Status Keamanan 2FA', 'Terverifikasi Aktif'],
+          ['ID Sesi Keamanan', 'ADM-SESSION-8821'],
+        ],
+        expiry: 'Kedaluwarsa dalam 5 Menit',
+      }
+    };
+
+    function buildEmailHtml(v, theme) {
+      const isDark = theme === 'dark';
+      const bgOuter = isDark ? '#0A111C' : '#F7F5F0';
+      const bgCard = isDark ? '#292F45' : '#FFFFFF';
+      const bgSubtle = isDark ? '#1C273E' : '#F8FAFC';
+      const bgPill = isDark ? '#111A2C' : '#0A111C';
+      const textPrimary = isDark ? '#F7F5F0' : '#0A111C';
+      const textSecondary = isDark ? '#CBD5E1' : '#475569';
+      const textMuted = isDark ? '#8E9BAE' : '#64748B';
+      const borderCard = isDark ? 'rgba(217, 176, 111, 0.38)' : '#D9B06F';
+      const borderSubtle = isDark ? 'rgba(255, 255, 255, 0.09)' : '#E2E8F0';
+      const goldColor = isDark ? '#D9B06F' : '#B88E4F';
+
+      const rowsHtml = v.rows.map(([label, val], idx) => `
+        <tr>
+          <td style="color: ${textMuted}; padding: 4px 0; font-size: 12.5px;">${label}</td>
+          <td align="right" style="color: ${idx === 1 ? goldColor : textPrimary}; font-weight: 600; padding: 4px 0; font-size: 12.5px;">${val}</td>
+        </tr>
+      `).join('');
+
+      return `<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${v.subject}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body style="margin: 0; padding: 0; background-color: ${bgOuter}; color: ${textPrimary}; font-family: 'Inter', Arial, sans-serif;">
+  <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: ${bgOuter};">
+    <tr>
+      <td align="center" style="padding: 36px 16px;">
+        <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width: 580px; width: 100%;">
+          
+          <!-- BRAND HEADER -->
+          <tr>
+            <td align="center" style="padding-bottom: 22px;">
+              <img src="public/images/logo-transparent-vertikal.png" alt="ForgePro.id" width="84" style="display: block; width: 84px; height: auto; margin: 0 auto 6px auto;" onerror="this.style.display='none'" />
+              <div style="font-family: 'Playfair Display', Georgia, serif; font-size: 22px; font-weight: 600; color: ${textPrimary};">
+                ForgePro<span style="color: #D9B06F;">.id</span>
+              </div>
+              <div style="margin-top: 2px; font-size: 9.5px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: ${goldColor};">
+                AI PROFESSIONAL PHOTO APP
+              </div>
+            </td>
+          </tr>
+
+          <!-- MAIN CARD -->
+          <tr>
+            <td style="background-color: ${bgCard}; border: 1.5px solid ${borderCard}; border-radius: 18px; overflow: hidden; box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.25);">
+              
+              <!-- Gold Top Bar -->
+              <div style="height: 5px; background: linear-gradient(90deg, #B88E4F 0%, #D9B06F 50%, #E6C68D 100%);"></div>
+
+              <div style="padding: 34px 36px;">
+                <!-- Badge Pill -->
+                <div style="display: inline-block; background-color: ${bgPill}; border: 1px solid rgba(217, 176, 111, 0.55); border-radius: 999px; padding: 4px 13px; margin-bottom: 16px;">
+                  <span style="font-size: 10px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: #D9B06F;">
+                    ${v.badge}
+                  </span>
+                </div>
+
+                <!-- Heading Playfair Display -->
+                <h1 style="margin: 0 0 14px 0; font-family: 'Playfair Display', Georgia, serif; font-size: 26px; font-weight: 600; line-height: 1.3; color: ${textPrimary};">
+                  ${v.title}
+                </h1>
+
+                <!-- Greeting & Intro -->
+                <p style="margin: 0 0 12px 0; font-size: 13.5px; line-height: 1.65; color: ${textSecondary};">
+                  ${v.greeting}
+                </p>
+                <p style="margin: 0 0 24px 0; font-size: 13.5px; line-height: 1.65; color: ${textSecondary};">
+                  ${v.intro}
+                </p>
+
+                <!-- CTA Button (#D9B06F) -->
+                <div style="text-align: center; margin: 26px 0;">
+                  <a href="${v.magicUrl}" target="_blank" style="display: inline-block; background-color: #D9B06F; color: #0A111C; font-size: 13.5px; font-weight: 700; text-decoration: none; padding: 14px 32px; border-radius: 12px; box-shadow: 0 0 25px -4px rgba(217, 176, 111, 0.4);">
+                    ${v.ctaText}
+                  </a>
+                </div>
+
+                <!-- Summary Box (#1C273E / #F8FAFC) -->
+                <div style="background-color: ${bgSubtle}; border: 1px solid ${borderSubtle}; border-radius: 14px; padding: 16px 20px; margin-bottom: 22px;">
+                  <div style="font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: ${goldColor}; margin-bottom: 8px;">
+                    ${v.detailsTitle}
+                  </div>
+                  <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+                    ${rowsHtml}
+                    <tr>
+                      <td style="color: ${textMuted}; padding: 4px 0; font-size: 12.5px;">Status Tautan</td>
+                      <td align="right" style="padding: 4px 0;">
+                        <span style="display: inline-block; background-color: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.35); color: #10B981; font-size: 11px; font-weight: 600; padding: 1px 9px; border-radius: 999px;">
+                          ${v.expiry}
+                        </span>
+                      </td>
+                    </tr>
+                  </table>
+                </div>
+
+                <!-- Raw Link Fallback -->
+                <p style="margin: 0 0 6px 0; font-size: 11.5px; color: ${textMuted};">
+                  Atau salin dan buka tautan berikut di browser Anda:
+                </p>
+                <div style="background-color: ${bgPill}; border: 1px solid rgba(217, 176, 111, 0.3); border-radius: 10px; padding: 10px 12px; margin-bottom: 22px; word-break: break-all; font-family: monospace; font-size: 11px; color: #D9B06F;">
+                  ${v.magicUrl}
+                </div>
+
+                <!-- Divider -->
+                <div style="height: 1px; background-color: ${borderSubtle}; margin-bottom: 16px;"></div>
+
+                <!-- Security Note -->
+                <p style="margin: 0; font-size: 11.5px; line-height: 1.6; color: ${textMuted};">
+                  <strong style="color: ${textSecondary};">Keamanan ForgePro.id:</strong> Tautan ini bersifat rahasia dan hanya berlaku untuk satu sesi. Jika Anda tidak merasa melakukan permintaan ini, abaikan email ini dengan aman.
+                </p>
+              </div>
+            </td>
+          </tr>
+
+          <!-- FOOTER -->
+          <tr>
+            <td align="center" style="padding: 24px 16px 6px 16px; font-size: 11px; line-height: 1.65; color: ${textMuted};">
+              <div style="font-weight: 600; color: ${textSecondary};">
+                ForgePro.id — Platform Studio Foto Jas Profesional Berbasis AI
+              </div>
+              <div style="margin-top: 2px;">
+                Jl. Kemang Raya No. 12, Jakarta Selatan 12730 &bull; halo@forgepro.id &bull; +62 812-3456-7890
+              </div>
+              <div style="margin-top: 6px; opacity: 0.75;">
+                &copy; 2026 ForgePro.id. Seluruh hak cipta dilindungi.
+              </div>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
+    }
+
+    function renderEmail() {
+      const key = document.getElementById('variantSelect').value;
+      const v = VARIANTS[key];
+      document.getElementById('inboxSubject').innerText = v.subject;
+      document.getElementById('emailCanvasContainer').innerHTML = buildEmailHtml(v, emailTheme);
+    }
+
+    function toggleEmailTheme() {
+      emailTheme = emailTheme === 'dark' ? 'light' : 'dark';
+      document.getElementById('emailThemeIcon').innerText = emailTheme === 'dark' ? '🌙' : '☀️';
+      document.getElementById('emailThemeLabel').innerText =
+        emailTheme === 'dark' ? 'Tema Email: Dark (#0A111C)' : 'Tema Email: Light (#F7F5F0)';
+      renderEmail();
+    }
+
+    function toggleViewport() {
+      viewportMode = viewportMode === 'desktop' ? 'mobile' : 'desktop';
+      const wrapper = document.getElementById('inboxWrapper');
+      const btn = document.getElementById('viewportBtn');
+      if (viewportMode === 'mobile') {
+        wrapper.className = 'w-full max-w-[390px] transition-all duration-300';
+        btn.innerText = '📱 Lebar: Mobile (390px)';
+      } else {
+        wrapper.className = 'w-full max-w-[640px] transition-all duration-300';
+        btn.innerText = '🖥️ Lebar: Desktop (600px)';
+      }
+    }
+
+    function copyHtmlCode() {
+      const key = document.getElementById('variantSelect').value;
+      const htmlCode = buildEmailHtml(VARIANTS[key], emailTheme);
+      navigator.clipboard.writeText(htmlCode).then(() => {
+        const btn = document.getElementById('copyBtn');
+        btn.innerText = '✓ Kode HTML Tersalin!';
+        setTimeout(() => {
+          btn.innerText = '📋 Salin Kode HTML Email';
+        }, 2200);
+      });
+    }
+
+    // Initial render
+    renderEmail();
+  </script>
+</body>
+</html>

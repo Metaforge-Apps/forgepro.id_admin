@@ -439,6 +439,7 @@ export function SettingsPage() {
                   />
                 </div>
 
+                {false && (
                 <div className="py-3 flex items-center justify-between gap-4">
                   <div className="flex flex-col gap-0.5">
                     <span className="font-semibold text-content-primary">
@@ -453,6 +454,7 @@ export function SettingsPage() {
                     onChange={setNotifyWebhookFail}
                   />
                 </div>
+                )}
 
                 <div className="pt-3 pb-0 flex items-center justify-between gap-4">
                   <div className="flex flex-col gap-0.5">
@@ -471,7 +473,8 @@ export function SettingsPage() {
               </div>
             </Card>
 
-            {/* Info Notice */}
+            {/* Info Notice (Dihide sementara bersama Log Aktivitas & Webhook) */}
+            {false && (
             <div className="flex items-start gap-2.5 px-1">
               <Info className="w-4 h-4 text-content-primary shrink-0 mt-0.5" />
               <div className="flex flex-col gap-1">
@@ -484,6 +487,7 @@ export function SettingsPage() {
                 </p>
               </div>
             </div>
+            )}
           </div>
         </div>
       )}
@@ -1097,6 +1101,7 @@ export function SettingsPage() {
                 >
                   Kelola akses admin
                 </button>
+                {false && (
                 <button
                   type="button"
                   onClick={() => navigate('/log-aktivitas')}
@@ -1104,6 +1109,7 @@ export function SettingsPage() {
                 >
                   Lihat log aktivitas
                 </button>
+                )}
               </div>
             </Card>
 
@@ -1146,8 +1152,8 @@ export function SettingsPage() {
       {/* ================================================================= */}
       {activeTab === 'Integrasi' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          {/* KOLOM KIRI (7 Kolom) */}
-          <div className="lg:col-span-7 flex flex-col gap-5">
+          {/* KOLOM KIRI (12 Kolom saat Webhook dihide) */}
+          <div className="lg:col-span-12 flex flex-col gap-5">
             {/* Card 1: Google Play Developer API */}
             <Card padding="p-6 sm:p-7" className="flex flex-col gap-4">
               <div className="flex items-center justify-between gap-2">
@@ -1326,7 +1332,8 @@ export function SettingsPage() {
             </div>
           </div>
 
-          {/* KOLOM KANAN (5 Kolom) */}
+          {/* KOLOM KANAN (5 Kolom — Dihide sementara bersama Log Aktivitas & Webhook) */}
+          {false && (
           <div className="lg:col-span-5 flex flex-col gap-5">
             {/* Card 1: Webhook aplikasi */}
             <Card padding="p-6 sm:p-7" className="flex flex-col gap-4">
@@ -1506,6 +1513,7 @@ export function SettingsPage() {
               </div>
             </div>
           </div>
+          )}
         </div>
       )}
 

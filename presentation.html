@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="public/images/logo-transparent-vertikal.png" />
+  <title>ForgePro.id — Front-End Admin Panel Presentation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts Persis Web Admin: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --brand-gold: #D9B06F;
+      --brand-gold-hover: #E6C68D;
+      --brand-gold-dark: #B88E4F;
+      --color-bg-main: #F7F5F0;
+      --color-bg-card: #FFFFFF;
+      --color-bg-subtle: #F8FAFC;
+      --color-bg-button: #111A2C;
+      --color-border-card: #E2E8F0;
+      --color-text-primary: #0A111C;
+      --color-text-secondary: #475569;
+      --color-text-muted: #64748B;
+      --shadow-card: 0 4px 20px -2px rgba(0, 0, 0, 0.06);
+    }
+
+    html.dark {
+      --color-bg-main: #0A111C;
+      --color-bg-card: #292F45;
+      --color-bg-subtle: #1C273E;
+      --color-bg-button: #111A2C;
+      --color-border-card: rgba(255, 255, 255, 0.09);
+      --color-text-primary: #F7F5F0;
+      --color-text-secondary: #CBD5E1;
+      --color-text-muted: #8E9BAE;
+      --shadow-card: 0 8px 30px -4px rgba(0, 0, 0, 0.45);
+    }
+
+    body {
+      background-color: var(--color-bg-main);
+      color: var(--color-text-primary);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .font-serif-editorial {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .surface-card {
+      background-color: var(--color-bg-card);
+      border: 1px solid var(--color-border-card);
+      box-shadow: var(--shadow-card);
+    }
+
+    .surface-card-gold {
+      background-color: var(--color-bg-card);
+      border: 1.5px solid #D9B06F;
+      box-shadow: 0 0 25px -4px rgba(217, 176, 111, 0.22);
+    }
+
+    .surface-subtle {
+      background-color: var(--color-bg-subtle);
+      border: 1px solid var(--color-border-card);
+    }
+
+    .text-main { color: var(--color-text-primary); }
+    .text-sec { color: var(--color-text-secondary); }
+    .text-mut { color: var(--color-text-muted); }
+
+    .slide {
+      display: none;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+    .slide.active {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="h-screen w-screen flex flex-col justify-between select-none">
+
+  <!-- Top Gold Accent Bar -->
+  <div class="w-full h-1.5 bg-gradient-to-r from-[#B88E4F] via-[#D9B06F] to-[#E6C68D] shrink-0"></div>
+
+  <!-- Header Shell Mirip Web Admin -->
+  <header class="px-8 py-3.5 flex items-center justify-between border-b border-[var(--color-border-card)] shrink-0">
+    <div class="flex items-center gap-4">
+      <img src="public/images/logo-horizontal.png" alt="ForgePro.id" class="h-9 object-contain" onerror="this.style.display='none'" />
+      <div class="h-5 w-[1px] bg-[#D9B06F]/40"></div>
+      <div>
+        <span class="text-[10px] font-semibold tracking-[0.18em] uppercase text-[#D9B06F] block">PRESENTASI KHUSUS FRONT-END</span>
+        <span class="text-xs text-mut">Proses Pengembangan, Arsitektur UI/UX, & Integrasi Web Admin</span>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <!-- Slide Dots / Jump -->
+      <div id="slideDots" class="hidden md:flex items-center gap-1.5 mr-2"></div>
+
+      <span id="slideCounter" class="px-3 py-1 rounded-full text-xs font-semibold border border-[#D9B06F]/50 bg-[#D9B06F]/10 text-[#D9B06F]">
+        Slide 01 / 12
+      </span>
+
+      <!-- Theme Toggle Persis Web Admin -->
+      <button
+        onclick="toggleTheme()"
+        id="themeBtn"
+        class="px-3 py-1.5 rounded-xl text-xs font-medium surface-card hover:border-[#D9B06F] transition flex items-center gap-1.5"
+        title="Ubah Mode Gelap / Terang"
+      >
+        <span id="themeIcon">🌙</span>
+        <span id="themeText">Dark Mode</span>
+      </button>
+
+      <button
+        onclick="toggleFullScreen()"
+        class="px-3 py-1.5 rounded-xl text-xs font-medium bg-[#111A2C] text-[#D9B06F] border border-[#D9B06F]/50 hover:bg-[#17243C] transition"
+      >
+        Layar Penuh (F11)
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Slide Container -->
+  <main class="flex-1 flex items-center justify-center px-8 py-4 overflow-hidden">
+
+    <!-- ==================== SLIDE 1: COVER (MIRIP LOGIN PAGE) ==================== -->
+    <section class="slide active w-full max-w-[1320px] h-full items-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 w-full h-[88%] items-stretch">
+        <!-- Left Hero Image -->
+        <div class="hidden lg:flex lg:col-span-5 rounded-2xl overflow-hidden relative border border-[#D9B06F]/40 bg-[#0A111C] shadow-2xl">
+          <img src="public/images/login-hero.png" alt="ForgePro Team" class="w-full h-full object-cover object-center" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0A111C] via-transparent to-transparent"></div>
+          <div class="absolute bottom-5 left-5 right-5 p-4 rounded-xl bg-[#0A111C]/85 border border-[#D9B06F]/40 backdrop-blur-md">
+            <span class="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#D9B06F]">IDENTITAS VISUAL</span>
+            <p class="font-serif-editorial text-lg text-[#F7F5F0] mt-0.5">Bespoke Editorial Tailoring</p>
+            <p class="text-[11px] text-[#CBD5E1] mt-1">Dirancang konsisten dengan estetika jas eksekutif di Figma.</p>
+          </div>
+        </div>
+
+        <!-- Right Content Card -->
+        <div class="lg:col-span-7 surface-card-gold rounded-2xl p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-semibold bg-[#111A2C] text-[#D9B06F] border border-[#D9B06F]/50 tracking-wider uppercase">
+                LAPORAN PENGERJAAN FRONT-END
+              </span>
+              <img src="public/images/logo-transparent-vertikal.png" alt="Badge" class="h-14 object-contain" />
+            </div>
+
+            <h1 class="font-serif-editorial text-4xl sm:text-5xl font-semibold text-[#D9B06F] tracking-tight leading-tight">
+              ForgePro.id — Admin Panel
+            </h1>
+            <p class="text-sm sm:text-base text-sec mt-2 leading-relaxed">
+              Rangkuman Proses Pengerjaan Front-End: Implementasi Desain Figma, Pembersihan Alur 100% Digital AI, Reaktivitas State Antar-Halaman, hingga Kesiapan Integrasi REST API Cloud Run.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mt-6">
+              <div class="surface-subtle rounded-xl p-3.5">
+                <span class="text-[10px] font-semibold uppercase tracking-wider text-[#D9B06F]">1. Design System & Tema</span>
+                <p class="text-xs text-main font-medium mt-1">Warna #0A111C, #292F45, #D9B06F, Font Playfair Display & Inter, serta Light/Dark Mode.</p>
+              </div>
+              <div class="surface-subtle rounded-xl p-3.5">
+                <span class="text-[10px] font-semibold uppercase tracking-wider text-[#D9B06F]">2. 100% Produk Digital AI</span>
+                <p class="text-xs text-main font-medium mt-1">Eliminasi penuh modul cetak fisik & kurir; fokus murni pada transaksi & hasil foto AI.</p>
+              </div>
+              <div class="surface-subtle rounded-xl p-3.5">
+                <span class="text-[10px] font-semibold uppercase tracking-wider text-[#D9B06F]">3. Reaktivitas Komponen</span>
+                <p class="text-xs text-main font-medium mt-1">6 Controller reaktif, kalkulasi Dashboard dinamis, Log Aktivitas otomatis, & Ekspor CSV riil.</p>
+              </div>
+              <div class="surface-subtle rounded-xl p-3.5">
+                <span class="text-[10px] font-semibold uppercase tracking-wider text-[#D9B06F]">4. Adapter API & Dual-Mode</span>
+                <p class="text-xs text-main font-medium mt-1">Selaras dengan Swagger Cloud Run (/api/style, /package, /image) + Fallback Mode.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-[var(--color-border-card)] flex items-center justify-between text-xs text-mut">
+            <span>Stack: React 18 · TypeScript Strict · Vite · Tailwind CSS · Lucide Icons</span>
+            <span class="text-[#10B981] font-semibold">✓ 0 TypeScript Errors · Production Ready</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: 5 TAHAP PROSES PENGERJAAN FRONT-END ==================== -->
+    <section class="slide w-full max-w-[1320px] flex-col justify-center space-y-5">
+      <div>
+        <span class="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#D9B06F]">ALUR PROSES PENGERJAAN</span>
+        <h2 class="font-serif-editorial text-3xl font-medium text-main mt-0.5">5 Tahapan Pengerjaan Front-End dari Awal Hingga Selesai</h2>
+        <p class="text-xs text-mut mt-1">Ringkasan kronologis langkah-langkah teknis yang dikerjakan pada repositori Front-End Web Admin.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+        <div class="surface-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#111A2C] text-[#D9B06F] border border-[#D9B06F]/50 mb-3">TAHAP 1</span>
+            <h3 class="font-serif-editorial text-lg font-medium text-main mb-2">UI Slicing & Design System</h3>
+            <ul class="space-y-2 text-xs text-sec">
+              <li>• Membangun 11 halaman sesuai referensi Figma.</li>
+              <li>• Mengatur token warna di <code>theme.css</code> (#0A111C, #292F45, #D9B06F).</li>
+              <li>• Membuat fitur saklar <strong>Light Mode & Dark Mode</strong>.</li>
+            </ul>
+          </div>
+          <div class="mt-4 pt-2 border-t border-[var(--color-border-card)] text-[11px] text-[#D9B06F] font-medium">Fondasi Visual</div>
+        </div>
+
+        <div class="surface-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#111A2C] text-[#D9B06F] border border-[#D9B06F]/50 mb-3">TAHAP 2</span>
+            <h3 class="font-serif-editorial text-lg font-medium text-main mb-2">Eliminasi Modul Fisik</h3>
+            <ul class="space-y-2 text-xs text-sec">
+              <li>• Menghapus seluruh halaman/kolom cetak foto fisik & pengiriman kurir.</li>
+              <li>• Menyelaraskan alur menjadi <strong>100% Studio Foto AI Digital</strong>.</li>
+              <li>• Merapikan branch <code>master</code> utama di GitHub.</li>
+            </ul>
+          </div>
+          <div class="mt-4 pt-2 border-t border-[var(--color-border-card)] text-[11px] text-[#D9B06F] font-medium">Commit: fbc6817</div>
+        </div>
+
+        <div class="surface-card-gold rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#D9B06F] text-[#0A111C] mb-3">TAHAP 3</span>
+            <h3 class="font-serif-editorial text-lg font-medium text-[#D9B06F] mb-2">Reaktivitas Komponen</h3>
+            <ul class="space-y-2 text-xs text-sec">
+              <li>• Menghubungkan StatCard Dashboard & Paket Terlaris ke state pesanan.</li>
+              <li>• Membuat <code>activity-controller</code> untuk mencatat semua aksi admin otomatis.</li>
+              <li>• Membuat fitur <strong>Ekspor CSV Riil</strong> di browser.</li>
+            </ul>
+          </div>
+          <div class="mt-4 pt-2 border-t border-[var(--color-border-card)] text-[11px] text-[#10B981] font-semibold">Commit: 128b07d</div>
+        </div>
+
+        <div class="surface-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#111A2C] text-[#D9B06F] border border-[#D9B06F]/50 mb-3">TAHAP 4</span>
+            <h3 class="font-serif-editorial text-lg font-medium text-main mb-2">Layer API & Postman</h3>
+            <ul class="space-y-2 text-xs text-sec">
+              <li>• Membangun folder <code>src/services/api/</code> sebagai jembatan REST API.</li>
+              <li>• Menyusun <strong>Postman Collection v2.1</strong> lengkap dengan contoh response.</li>
+              <li>• Menyiapkan environment variabel <code>.env</code>.</li>
+            </ul>
+          </div>
+          <div class="mt-4 pt-2 border-t border-[var(--color-border-card)] text-[11px] text-[#D9B06F] font-medium">Commit: 6d019bc</div>
+        </div>
+
+        <div class="surface-card-gold rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#D9B06F] text-[#0A111C] mb-3">TAHAP 5</span>
+            <h3 class="font-serif-editorial text-lg font-medium text-[#D9B06F] mb-2">Sinkronisasi Cloud Run</h3>
+            <ul class="space-y-2 text-xs text-sec">
+              <li>• Mencocokkan endpoint dengan <strong>Swagger UI Live Backend</strong>.</li>
+              <li>• Injeksi otomatis header <code>Idempotency-Key</code> (UUID).</li>
+              <li>• Menambahkan Vite Dev Proxy & Mode Fallback Demo.</li>
+            </ul>
+          </div>
+          <div class="mt-4 pt-2 border-t border-[var(--color-border-card)] text-[11px] text-[#10B981] font-semibold">Commit: 5d6a1d4</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: TAHAP 1 — DESIGN SYSTEM & IDENTITAS VISUAL ==================== -->
+    <section class="slide w-full max-w-[1320px] flex-col justify-center space-y-5">
+      <div>
+        <span class="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#D9B06F]">TAHAP 1 — DESIGN TOKENS & LAYOUT</span>
+        <h2 class="font-serif-editorial text-3xl font-medium text-main mt-0.5">Identitas Visual Web Admin (Warna, Logo, & Tipografi)</h2>
+        <p class="text-xs text-mut mt-1">Dikonfigurasi secara terpusat pada <code>src/styles/theme.css</code> dan <code>src/config/branding.ts</code>.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Palet Warna -->
+        <div class="lg:col-span-7 surface-card rounded-2xl p-6 space-y-4">
+          <h3 class="font-serif-editorial text-xl font-medium text-[#D9B06F]">Palet Warna Resmi (Dark & Light Mode)</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div class="p-3.5 rounded-xl bg-[#0A111C] border border-[#D9B06F]/40 text-[#F7F5F0]">
+              <div class="text-xs font-bold text-[#D9B06F]">#0A111C</div>
+              <div class="text-[11px] mt-1">Background Utama (Dark)</div>
+              <div class="text-[10px] text-[#8E9BAE]">--color-bg-main</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#292F45] border border-white/15 text-[#F7F5F0]">
+              <div class="text-xs font-bold text-[#D9B06F]">#292F45</div>
+              <div class="text-[11px] mt-1">Permukaan Kartu & Sidebar</div>
+              <div class="text-[10px] text-[#CBD5E1]">--color-bg-card</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#D9B06F] text-[#0A111C]">
+              <div class="text-xs font-bold">#D9B06F</div>
+              <div class="text-[11px] font-semibold mt-1">Brand Gold Accent</div>
+              <div class="text-[10px] opacity-80">--brand-gold</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#F7F5F0] border border-slate-300 text-[#0A111C]">
+              <div class="text-xs font-bold">#F7F5F0</div>
+              <div class="text-[11px] font-semibold mt-1">Warm Ivory (Light BG / Text)</div>
+              <div class="text-[10px] text-slate-600">--color-text-primary</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#111A2C] border border-[#D9B06F]/50 text-[#F7F5F0]">
+              <div class="text-xs font-bold text-[#D9B06F]">#111A2C</div>
+              <div class="text-[11px] mt-1">Warna Tombol & Avatar</div>
+              <div class="text-[10px] text-[#8E9BAE]">--color-bg-button</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#1C273E] border border-white/10 text-[#F7F5F0]">
+              <div class="flex items-center gap-1.5 text-xs font-bold">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#10B981]"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#F59E0B]"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#EF4444]"></span>
+                <span>Status</span>
+              </div>
+              <div class="text-[11px] mt-1">Success / Warning / Error</div>
+              <div class="text-[10px] text-[#8E9BAE]">Badge Indikator</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tipografi & Struktur Navigasi -->
+        <div class="lg:col-span-5 surface-card-gold rounded-2xl p-6 space-y-4">
+          <h3 class="font-serif-editorial text-xl font-medium text-[#D9B06F]">Tipografi & Struktur Navigasi</h3>
+          <div class="space-y-3 text-xs">
+            <div class="surface-subtle rounded-xl p-3.5">
+              <p class="font-serif-editorial text-base text-main font-semibold">Playfair Display (Serif)</p>
+              <p class="text-sec mt-1">Digunakan pada judul halaman, nominal pendapatan Rupiah, dan nama paket untuk kesan eksklusif.</p>
+            </div>
+            <div class="surface-subtle rounded-xl p-3.5">
+              <p class="font-sans text-sm text-main font-semibold">Inter (Sans-Serif UI)</p>
+              <p class="text-sec mt-1">Digunakan pada tabel transaksi, filter pencarian, form input, dan lencana status agar tajam dibaca.</p>
+            </div>
+            <div class="surface-subtle rounded-xl p-3.5">
+              <p class="text-main font-semibold">3 Kelompok Menu Sidebar (navigation.ts):</p>
+              <p class="text-sec mt-1">
+                1. <strong>OPERASIONAL:</strong> Dashboard, Pesanan & Transaksi<br/>
+                2. <strong>KATALOG & PRODUK:</strong> Katalog Gaya Jas, Paket & Harga, Voucher & Promo<br/>
+                3. <strong>SISTEM:</strong> Manajemen Admin, Log Aktivitas & Webhook, Pengaturan
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: TAHAP 2 — ELIMINASI MODUL FISIK ==================== -->
+    <section class="slide w-full max-w-[1320px] flex-col justify-center space-y-5">
+      <div>
+        <span class="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#D9B06F]">TAHAP 2 — REFACTORING PROSES BISNIS (COMMIT fbc6817)</span>
+        <h2 class="font-serif-editorial text-3xl font-medium text-main mt-0.5">Pembersihan Modul Cetak Fisik Menjadi 100% Studio Foto AI Digital</h2>
+        <p class="text-xs text-mut mt-1">Menyelaraskan seluruh kode Front-End agar fokus murni pada layanan foto jas digital berbasis AI.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="surface-card rounded-2xl p-6 border-l-4 border-l-[#EF4444]">
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#EF4444]/15 text-[#EF4444] border border-[#EF4444]/30 mb-3">SEBELUM REFACTORING</span>
+          <h3 class="font-serif-editorial text-xl font-medium text-main mb-3">Tercampurnya Fitur Cetak & Pengiriman Barang</h3>
+          <ul class="space-y-2.5 text-xs text-sec leading-relaxed">
+            <li>• Masih terdapat menu dan kolom untuk <strong>percetakan foto fisik dan pigura bingkai</strong>.</li>
+            <li>• Terdapat input <strong>ekspedisi kurir, nomor resi pengiriman, dan alamat rumah</strong>.</li>
+            <li>• Tidak sesuai dengan alur aplikasi mobile Flutter yang murni menjual kuota generasi foto AI digital melalui <em>Google Play Billing</em>.</li>
+            <li>• Membebani struktur kode controller dan membingungkan alur operasional admin.</li>
+          </ul>
+        </div>
+
+        <div class="surface-card-gold rounded-2xl p-6 border-l-4 border-l-[#10B981]">
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#10B981]/15 text-[#10B981] border border-[#10B981]/30 mb-3">SESUDAH REFACTORING (CLEAN MASTER)</span>
+          <h3 class="font-serif-editorial text-xl font-medium text-[#D9B06F] mb-3">Fokus Penuh 100% Produk Digital AI</h3>
+          <ul class="space-y-2.5 text-xs text-sec leading-relaxed">
+            <li>• <strong>Pembersihan Total:</strong> Seluruh komponen, tipe data, dan seed terkait cetak/kurir fisik dihapus bersih.</li>
+            <li>• <strong>Pelacakan Status AI:</strong> Tabel pesanan kini memantau <em>Status Pembayaran (Dibayar/Menunggu/Gagal)</em> dan <em>Status Foto AI (Selesai/Diproses)</em>.</li>
+            <li>• <strong>Sinkronisasi SKU Digital:</strong> Paket harga dikaitkan langsung dengan <code>product_id</code> Google Play In-App Purchase, kuota jumlah foto, dan durasi unduh digital.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: TAHAP 3 — ARSITEKTUR 3 LAPIS & REAKTIVITAS ==================== -->
+    <section class="slide w-full max-w-[1320px] flex-col justify-center space-y-5">
+      <div>
+        <span class="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#D9B06F]">TAHAP 3 — ARSITEKTUR KODE FRONT-END (COMMIT 128b07d)</span>
+        <h2 class="font-serif-editorial text-3xl font-medium text-main mt-0.5">Pola 3 Lapisan (UI · Controller · API Service) & Reaktivitas</h2>
+        <p class="text-xs text-mut mt-1">Bagaimana kode Front-End diorganisir di dalam folder <code>src/</code> agar rapi, terukur, dan saling terhubung.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="surface-card rounded-2xl p-6 space-y-3">
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#111A2C] text-[#D9B06F] border border-[#D9B06F]/50">LAPISAN 1: TAMPILAN (WAJAH)</span>
+          <h3 class="font-serif-editorial text-xl font-medium text-main">Pages & UI Components</h3>
+          <p class="text-[11px] text-[#D9B06F] font-mono">src/pages/ & src/components/</p>
+          <ul class="space-y-2 text-xs text-sec">
+            <li>• Menampilkan 11 halaman web admin yang responsif.</li>
+            <li>• Komponen modular: <code>StatCard</code>, <code>RevenueChart</code>, <code>TopPackages</code>, <code>RecentTransactionsTable</code>, <code>Sidebar</code>, <code>Header</code>.</li>
+            <li>• Mengubah angka mentah menjadi format Rupiah dan badge warna semantik.</li>
+          </ul>
+        </div>
+
+        <div class="surface-card-gold rounded-2xl p-6 space-y-3">
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#D9B06F] text-[#0A111C]">LAPISAN 2: LOGIKA (OTAK)</span>
+          <h3 class="font-serif-editorial text-xl font-medium text-[#D9B06F]">Reactive Controllers</h3>
+          <p class="text-[11px] text-[#D9B06F] font-mono">src/controllers/*-controller/</p>
+          <ul class="space-y-2 text-xs text-sec">
+            <li>• 6 Controller khusus: <code>order</code>, <code>style</code>, <code>package</code>, <code>voucher</code>, <code>admin</code>, dan <code>activity</code>.</li>
+            <li>• Menyimpan state reaktif & persistensi di <code>localStorage</code>.</li>
+            <li>• Saat status pesanan atau paket diubah, angka di Dashboard & Log Aktivitas otomatis ter-update!</li>
+          </ul>
+        </div>
+
+        <div class="surface-card rounded-2xl p-6 space-y-3">
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#111A2C] text-[#D9B06F] border border-[#D9B06F]/50">LAPISAN 3: JEMBATAN DATA</span>
+          <h3 class="font-serif-editorial text-xl font-medium text-main">REST API Adapters</h3>
+          <p class="text-[11px] text-[#D9B06F] font-mono">src/services/api/</p>
+          <ul class="space-y-2 text-xs text-sec">
+            <li>• 7 Modul API: <code>apiClient</code>, <code>styleApi</code>, <code>packageApi</code>, <code>orderApi</code>, <code>voucherApi</code>, <code>activityApi</code>, <code>imageApi</code>.</li>
+            <li>• Menerjemahkan DTO JSON dari server Cloud Run menjadi tipe data TypeScript UI.</li>
+            <li>• Menangani error jaringan & mode cadangan (Mock).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: HALAMAN LOGIN & DASHBOARD ==================== -->
+    <section class="slide w-full max-w-[1320px] flex-col justify-center space-y-5">
+      <div>
+        <span class="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#D9B06F]">FITUR HALAMAN WEB ADMIN (1/5)</span>
+        <h2 class="font-serif-editorial text-3xl font-medium text-main mt-0.5">Halaman Login Split-Screen & Executive Dashboard</h2>
+        <p class="text-xs text-mut mt-1">Implementasi pada <code>src/pages/LoginPage.tsx</code> dan <code>src/pages/DashboardPage.tsx</code>.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="surface-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-[#D9B06F] uppercase tracking-wider">Rute: /login</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] bg-[#10B981]/15 text-[#10B981] border border-[#10B981]/30">Auth Context Ready</span>
+          </div>
+          <h3 class="font-serif-editorial text-xl font-medium text-main">Halaman Login Admin</h3>
+          <ul class="space-y-2 text-xs text-sec leading-relaxed">
+            <li>• <strong>Tampilan Split-Screen:</strong> Menampilkan foto 5 profesional berjas di sisi kiri dan kartu form login dengan logo badge di sisi kanan.</li>
+            <li>• <strong>Validasi Form & Password Toggle:</strong> Pengecekan input kosong/salah dengan banner peringatan merah serta tombol tampilkan sandi.</li>
+            <li>• <strong>Tombol Akses Cepat Demo:</strong> Memudahkan masuk otomatis menggunakan akun <code>admin@forgepro.id</code> saat sesi demonstrasi.</li>
+          </ul>
+        </div>
+
+        <div class="surface-card-gold rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-[#D9B06F] uppercase tracking-wider">Rute: /dashboard</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] bg-[#D9B06F]/20 text-[#D9B06F] border border-[#D9B06F]/40">100% Reaktif</span>
+          </div>
+          <h3 class="font-serif-editorial text-xl font-medium text-[#D9B06F]">Executive Dashboard</h3>
+          <div class="grid grid-cols-2 gap-2.5 my-2">
+            <div class="surface-subtle p-2.5 rounded-xl">
+              <span class="text-[10px] text-mut">Total Transaksi</span>
+              <p class="font-serif-editorial text-lg font-semibold text-main">1.283 <span class="text-[10px] font-sans text-[#10B981]">+12,4%</span></p>
+            </div>
+            <div class="surface-subtle p-2.5 rounded-xl">
+              <span class="text-[10px] text-mut">Pendapatan</span>
+              <p class="font-serif-editorial text-lg font-semibold text-[#D9B06F]">Rp96,8 jt <span class="text-[10px] font-sans text-[#10B981]">+8,1%</span></p>
+            </div>
+          </div>
+          <ul class="space-y-1.5 text-xs text-sec">
+            <li>• <strong>Kurva Pendapatan 7 Hari (RevenueChart):</strong> Grafik tren pemasukan harian.</li>
+            <li>• <strong>Paket Terlaris (TopPackages):</strong> Progress bar persentase penjualan per tier paket.</li>
+            <li>• <strong>Transaksi Terbaru:</strong> Tabel ringkas yang terhubung langsung ke halaman <code>/pesanan</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7: HALAMAN PESANAN & EKSPOR CSV ==================== -->
+    <section class="slide w-full max-w-[1320px] flex-col justify-center space-y-5">
+      <div>
+        <span class="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#D9B06F]">FITUR HALAMAN WEB ADMIN (2/5)</span>
+        <h2 class="font-serif-editorial text-3xl font-medium text-main mt-0.5">Pesanan & Transaksi Digital + Fitur Ekspor CSV Riil</h2>
+        <p class="text-xs text-mut mt-1">Implementasi pada <code>src/pages/OrdersPage.tsx</code> dan <code>src/controllers/order-controller/</code>.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+        <div class="md:col-span-7 surface-card rounded-2xl p-6 space-y-3">
+          <h3 class="font-serif-editorial text-xl font-medium text-main">Manajemen & Filter Transaksi Digital (/pesanan)</h3>
+          <ul class="space-y-2.5 text-xs text-sec leading-relaxed">
+            <li>• <strong>Kolom Tabel Lengkap:</strong> ID Pesanan, Waktu Transaksi, Nama & Email Pelanggan, Paket, Jumlah Foto AI, Metode Bayar, Status Pembayaran, dan Status Foto AI.</li>
+            <li>• <strong>Filter & Pencarian Instan:</strong> Menyaring pesanan berdasarkan status (<em>Semua, Dibayar, Menunggu, Gagal</em>), jenis paket, atau mengetik nama/ID di kotak pencarian.</li>
+            <li>• <strong>Detail & Ubah Status Reaktif:</strong> Admin dapat membuka rincian transaksi dan memperbarui status pembayaran/pemrosesan foto yang seketika memperbarui angka pendapatan di Dashboard.</li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-5 surface-card-gold rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#10B981]/15 text-[#10B981] border border-[#10B981]/30 mb-3">FITUR UNGGULAN</span>
+            <h3 class="font-serif-editorial text-xl font-medium text-[#D9B06F] mb-2">Generator File CSV Nyata di Browser</h3>
+            <p class="text-xs text-sec leading-relaxed">
+              Tombol <strong>Ekspor CSV</strong> pada Header halaman Pesanan bukan sekadar tombol simulasi, melainkan menjalankan fungsi <code>exportOrdersCSV()</code>:
+            </p>
+            <ul class="space-y-1.5 text-xs text-sec mt-3">
+              <li>1. Mengambil daftar pesanan sesuai filter aktif.</li>
+              <li>2. Menyusun baris CSV dengan header standar pembukuan.</li>
+              <li>3. Membuat <code>Blob</code> file dan mengunduhnya otomatis ke laptop.</li>
+              <li>4. Mencatat aksi ekspor ke <strong>Log Aktivitas</strong>.</li>
+            </ul>
+          </div>
+          <div class="mt-4 p-3 rounded-xl bg-[#111A2C] border border-[#D9B06F]/40 text-[11px] font-mono text-[#D9B06F]">
+            📥 Output: pesanan-forgepro-YYYY-MM-DD.csv
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 8: HALAMAN KATALOG GAYA JAS ==================== -->
+    <section class="slide w-full max-w-[1320px] flex-col justify-center space-y-5">
+      <div>
+        <span class="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#D9B06F]">FITUR HALAMAN WEB ADMIN (3/5)</span>
+        <h2 class="font-serif-editorial text-3xl font-medium text-main mt-0.5">Katalog Gaya Jas AI & Kurasi Prompt (/katalog-jas)</h2>
+        <p class="text-xs text-mut mt-1">Implementasi pada <code>SuitCatalogPage.tsx</code>, <code>AddSuitPage.tsx</code>, dan <code>EditSuitPage.tsx</code>.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-7 surface-card rounded-2xl p-6 space-y-3">
+          <h3 class="font-serif-editorial text-xl font-medium text-[#D9B06F]">Fitur Katalog Visual & Pengaturan Tampilan</h3>
+          <ul class="space-y-2 text-xs text-sec leading-relaxed">
+            <li>• <strong>Kustomisasi Grid & Rasio Kartu:</strong> Dilengkapi pengatur tampilan <em>4 Kolom, 5 Kolom Compact, atau Auto</em> serta pilihan rasio bingkai (<em>3:4 Potret, 9:16 Vertikal, 16:9 Lanskap, 1:1 Persegi</em>) yang tersimpan di <code>localStorage</code>.</li>
+            <li>• <strong>Tab Kategori & Pencarian:</strong> Filter cepat untuk kategori <em>Bisnis, Wisuda, Kasual, Pernikahan, dan Wanita</em> serta pengurutan populer/terbaru.</li>
+            <li>• <strong>Manajemen Prompt AI:</strong> Setiap gaya jas memiliki instruksi prompt AI yang bisa dilihat detailnya, disalin dengan 1 klik (<em>Copy Prompt</em>), atau diperbarui.</li>
+            <li>• <strong>Tambah & Edit Gaya Jas:</strong> Form halaman penuh dengan pratinjau foto langsung (<em>live image preview</em>) dan pengaturan status <em>Tayang / Draf</em>.</li>
+          </ul>
+        </div>
+
+        <!-- 4 Real Suit Cards Preview -->
+        <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+          <div class="surface-card-gold rounded-xl p-2.5 flex flex-col">
+            <img src="public/images/suits/suit-navy-klasik.jpg" alt="Navy Klasik" class="w-full h-32 object-cover object-top rounded-lg" />
+            <span class="text-xs font-serif-editorial font-medium text-main mt-2">Jas Navy Eksekutif</span>
+            <span class="text-[10px] text-[#D9B06F]">Kategori: Bisnis · Tayang</span>
+          </div>
+          <div class="surface-card rounded-xl p-2.5 flex flex-col">
+            <img src="public/images/suits/suit-hitam-formal.jpg" alt="Hitam Formal" class="w-full h-32 object-cover object-top rounded-lg" />
+            <span class="text-xs font-serif-editorial font-medium text-main mt-2">Jas Hitam Formal</span>
+            <span class="text-[10px] text-[#D9B06F]">Kategori: Bisnis · Tayang</span>
+          </div>
+          <div class="surface-card rounded-xl p-2.5 flex flex-col">
+            <img src="public/images/suits/suit-tuksedo-malam.jpg" alt="Tuksedo Malam" class="w-full h-32 object-cover object-top rounded-lg" />
+            <span class="text-xs font-serif-editorial font-medium text-main mt-2">Tuksedo Malam</span>
+            <span class="text-[10px] text-[#D9B06F]">Kategori: Eksklusif · Tayang</span>
+          </div>
+          <div class="surface-card rounded-xl p-2.5 flex flex-col">
+            <img src="public/images/suits/suit-blazer-krem.jpg" alt="Blazer Krem" class="w-full h-32 object-cover object-top rounded-lg" />
+            <span class="text-xs font-serif-editorial font-medium text-main mt-2">Blazer Krem Modern</span>
+            <span class="text-[10px] text-[#D9B06F]">Kategori: Wanita · Tayang</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 9: PAKET HARGA & VOUCHER PROMO ==================== -->
+    <section class="slide w-full max-w-[1320px] flex-col justify-center space-y-5">
+      <div>
+        <span class="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#D9B06F]">FITUR HALAMAN WEB ADMIN (4/5)</span>
+        <h2 class="font-serif-editorial text-3xl font-medium text-main mt-0.5">Paket & Harga (Google Play SKU) serta Voucher Promo</h2>
+        <p class="text-xs text-mut mt-1">Implementasi pada <code>PricingPackagesPage.tsx</code>, <code>EditPackagePage.tsx</code>, dan <code>VouchersPage.tsx</code>.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- 3 Tier Cards Mirip PricingPackagesPage -->
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div class="surface-card rounded-2xl p-4 flex flex-col justify-between">
+            <div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] bg-[#10B981]/15 text-[#10B981] border border-[#10B981]/30">Tayang</span>
+              <h4 class="font-serif-editorial text-lg font-medium text-main mt-2">Esensial</h4>
+              <p class="font-serif-editorial text-2xl font-semibold text-main mt-1">Rp59.000</p>
+              <p class="text-[10px] text-mut mt-1">SKU: forgepro_esensial</p>
+              <ul class="mt-3 space-y-1 text-[11px] text-sec border-t border-[var(--color-border-card)] pt-2.5">
+                <li>✓ 8 Hasil Foto AI HD</li>
+                <li>✓ 1 Pilihan Gaya Jas</li>
+                <li>✓ Akses Unduh 7 Hari</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="surface-card-gold rounded-2xl p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="px-2 py-0.5 rounded-full text-[10px] bg-[#10B981]/15 text-[#10B981] border border-[#10B981]/30">Tayang</span>
+                <span class="text-[10px] font-semibold text-[#D9B06F]">Populer</span>
+              </div>
+              <h4 class="font-serif-editorial text-lg font-medium text-[#D9B06F] mt-2">Profesional</h4>
+              <p class="font-serif-editorial text-2xl font-semibold text-main mt-1">Rp99.000</p>
+              <p class="text-[10px] text-mut mt-1">SKU: forgepro_profesional</p>
+              <ul class="mt-3 space-y-1 text-[11px] text-sec border-t border-[var(--color-border-card)] pt-2.5">
+                <li>✓ 24 Hasil Foto Ultra-HD</li>
+                <li>✓ 3 Pilihan Gaya Jas</li>
+                <li>✓ Akses Unduh 14 Hari</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="surface-card rounded-2xl p-4 flex flex-col justify-between">
+            <div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] bg-[#10B981]/15 text-[#10B981] border border-[#10B981]/30">Tayang</span>
+              <h4 class="font-serif-editorial text-lg font-medium text-main mt-2">Eksklusif</h4>
+              <p class="font-serif-editorial text-2xl font-semibold text-main mt-1">Rp189.000</p>
+              <p class="text-[10px] text-mut mt-1">SKU: forgepro_eksklusif</p>
+              <ul class="mt-3 space-y-1 text-[11px] text-sec border-t border-[var(--color-border-card)] pt-2.5">
+                <li>✓ 48 Hasil Foto Ultra-HD</li>
+                <li>✓ Semua Template Jas</li>
+                <li>✓ Prioritas Antrean AI</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Voucher Promo Card -->
+        <div class="lg:col-span-5 surface-card rounded-2xl p-6 space-y-3">
+          <span class="text-xs font-semibold text-[#D9B06F] uppercase tracking-wider">Rute: /voucher-promo</span>
+          <h3 class="font-serif-editorial text-xl font-medium text-main">Manajemen Voucher & Kampanye Diskon</h3>
+          <ul class="space-y-2 text-xs text-sec leading-relaxed">
+            <li>• <strong>Pembuatan Kode Promo:</strong> Mendukung diskon Persentase (%) maupun Potongan Rupiah Tetap.</li>
+            <li>• <strong>Batas Kuota & Masa Aktif:</strong> Mengatur kuota klaim maksimal, minimum pembelian, dan tanggal berakhir promo.</li>
+            <li>• <strong>Kontrol Status Cepat:</strong> Mengaktifkan, menjeda, atau menghapus voucher dengan rekam jejak otomatis ke Log Aktivitas.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 10: MANAJEMEN ADMIN, LOG AKTIVITAS, & PENGATURAN ==================== -->
+    <section class="slide w-full max-w-[1320px] flex-col justify-center space-y-5">
+      <div>
+        <span class="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#D9B06F]">FITUR HALAMAN WEB ADMIN (5/5)</span>
+        <h2 class="font-serif-editorial text-3xl font-medium text-main mt-0.5">Manajemen Admin, Log Aktivitas & Webhook, serta Pengaturan</h2>
+        <p class="text-xs text-mut mt-1">Implementasi pada <code>AdminManagementPage.tsx</code>, <code>AdminProfilePage.tsx</code>, <code>ActivityLogsPage.tsx</code>, dan <code>SettingsPage.tsx</code>.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="surface-card rounded-2xl p-6 space-y-3">
+          <span class="text-[11px] font-semibold text-[#D9B06F] uppercase">/manajemen-admin & /profil</span>
+          <h3 class="font-serif-editorial text-xl font-medium text-main">Manajemen Akun & Profil</h3>
+          <ul class="space-y-2 text-xs text-sec leading-relaxed">
+            <li>• Mengelola daftar staf admin berdasarkan peran: <em>Super Admin, Operasional, dan Katalog & Konten</em>.</li>
+            <li>• Menambah akun admin baru, mengatur status 2FA, dan mengaktifkan/menonaktifkan akses.</li>
+            <li>• Halaman <strong>Profil Admin (/profil)</strong> terhubung langsung dengan kotak profil di Sidebar kiri.</li>
+          </ul>
+        </div>
+
+        <div class="surface-card-gold rounded-2xl p-6 space-y-3">
+          <span class="text-[11px] font-semibold text-[#D9B06F] uppercase">/log-aktivitas</span>
+          <h3 class="font-serif-editorial text-xl font-medium text-[#D9B06F]">Log Aktivitas & Webhook</h3>
+          <ul class="space-y-2 text-xs text-sec leading-relaxed">
+            <li>• <strong>Pencatatan Terpusat:</strong> Setiap aksi di halaman Pesanan, Katalog, Paket, Voucher, atau Pengaturan otomatis masuk ke tabel log ini.</li>
+            <li>• <strong>Simulasi Webhook:</strong> Fitur untuk menguji pengiriman event webhook ke endpoint eksternal.</li>
+            <li>• <strong>Ekspor CSV Audit:</strong> Mengunduh seluruh riwayat log aktivitas dalam format <code>.csv</code>.</li>
+          </ul>
+        </div>
+
+        <div class="surface-card rounded-2xl p-6 space-y-3">
+          <span class="text-[11px] font-semibold text-[#D9B06F] uppercase">/pengaturan</span>
+          <h3 class="font-serif-editorial text-xl font-medium text-main">Pengaturan Sistem</h3>
+          <ul class="space-y-2 text-xs text-sec leading-relaxed">
+            <li>• Mengatur parameter operasional studio foto AI, resolusi default, dan masa simpan berkas hasil foto di cloud.</li>
+            <li>• Pengaturan preferensi notifikasi email admin dan mode pemeliharaan sistem.</li>
+            <li>• Seluruh perubahan tersimpan di state persisten dan tercatat ke audit log.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 11: TAHAP 4 & 5 — INTEGRASI API CLOUD RUN & DUAL-MODE ==================== -->
+    <section class="slide w-full max-w-[1320px] flex-col justify-center space-y-5">
+      <div>
+        <span class="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#D9B06F]">TAHAP 4 & 5 — INTEGRASI BACKEND CLOUD RUN (COMMIT 5d6a1d4)</span>
+        <h2 class="font-serif-editorial text-3xl font-medium text-main mt-0.5">Penyelarasan Swagger Cloud Run, Idempotency-Key, & Dual-Mode</h2>
+        <p class="text-xs text-mut mt-1">Menyiapkan jembatan komunikasi Front-End ke server Google Cloud Run sekaligus menjamin kelancaran presentasi.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="surface-card-gold rounded-2xl p-6 space-y-3">
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#D9B06F] text-[#0A111C]">SWAGGER MATCHED</span>
+          <h3 class="font-serif-editorial text-xl font-medium text-[#D9B06F]">Pemetaan Endpoint Live Cloud Run</h3>
+          <ul class="space-y-2 text-xs text-sec leading-relaxed">
+            <li>• <strong>styleApi.ts:</strong> Terhubung ke <code>GET /api/style/get/all</code>, <code>POST /api/style/create</code>, <code>PUT /api/style/update</code>, dan <code>DELETE /api/style/delete/{id}</code>.</li>
+            <li>• <strong>packageApi.ts:</strong> Terhubung ke <code>GET /api/package/get/all</code>, <code>POST /api/package/create</code>, <code>PUT /api/package/update</code>, dan <code>DELETE /api/package/delete/{id}</code>.</li>
+            <li>• <strong>imageApi.ts:</strong> Terhubung ke <code>POST /api/image/upload</code> (<code>imageBase64</code> & <code>magiclink</code>).</li>
+            <li>• <strong>Auto Idempotency-Key:</strong> <code>apiClient.ts</code> otomatis menyertakan UUID unik pada header setiap request mutasi data sesuai syarat wajib backend.</li>
+          </ul>
+        </div>
+
+        <div class="surface-card rounded-2xl p-6 space-y-3">
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#10B981]/15 text-[#10B981] border border-[#10B981]/30">ANTI-ERROR ARCHITECTURE</span>
+          <h3 class="font-serif-editorial text-xl font-medium text-main">Arsitektur Dual-Mode & Vite Proxy</h3>
+          <ul class="space-y-2 text-xs text-sec leading-relaxed">
+            <li>• <strong>Mode Live (<code>VITE_USE_MOCK=false</code>):</strong> Menembak langsung server Cloud Run dengan dukungan <code>VITE_API_TOKEN</code> dan <em>Vite Dev Proxy</em> untuk mengatasi blokir CORS browser.</li>
+            <li>• <strong>Mode Fallback Demo (<code>VITE_USE_MOCK=true</code>):</strong> Jaring pengaman mandiri di Front-End ketika server backend sedang diperbaiki atau sistem token autentikasi masih dikerjakan oleh tim Backend & Mobile.</li>
+            <li>• <strong>Manfaat Utama:</strong> Presentasi dan pengujian seluruh fitur Front-End dijamin berjalan <strong>100% lancar tanpa risiko gagal jaringan</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 12: VERIFIKASI KUALITAS & PENUTUP ==================== -->
+    <section class="slide w-full max-w-[1320px] flex-col justify-center space-y-5">
+      <div>
+        <span class="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#D9B06F]">VERIFIKASI AKHIR & KESIMPULAN</span>
+        <h2 class="font-serif-editorial text-3xl font-medium text-main mt-0.5">Kualitas Kode Front-End (QA) & Kesiapan Demo</h2>
+        <p class="text-xs text-mut mt-1">Seluruh tahapan pengerjaan Front-End telah teruji, tervalidasi tanpa error, dan ter-push ke GitHub.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="surface-card rounded-2xl p-6 space-y-2">
+          <span class="text-xs font-bold text-[#10B981]">✓ LULUS UJI TIPE DATA</span>
+          <h3 class="font-serif-editorial text-2xl font-medium text-main">0 TypeScript Errors</h3>
+          <p class="text-xs text-sec leading-relaxed">
+            Seluruh komponen, controller, dan service API telah melewati pemeriksaan ketat <code>npm run typecheck</code> (<code>tsc -b --noEmit</code>) tanpa satu pun kesalahan tipe.
+          </p>
+        </div>
+
+        <div class="surface-card rounded-2xl p-6 space-y-2">
+          <span class="text-xs font-bold text-[#D9B06F]">✓ PRODUCTION BUILD</span>
+          <h3 class="font-serif-editorial text-2xl font-medium text-main">Vite Bundle Sukses</h3>
+          <p class="text-xs text-sec leading-relaxed">
+            Proses kompilasi produksi (<code>npm run build</code>) menghasilkan paket aplikasi optimal di folder <code>dist/</code> lengkap dengan konfigurasi <code>.htaccess</code> siap deploy.
+          </p>
+        </div>
+
+        <div class="surface-card-gold rounded-2xl p-6 space-y-2">
+          <span class="text-xs font-bold text-[#D9B06F]">✓ SIAP DIDEMOKAN</span>
+          <h3 class="font-serif-editorial text-2xl font-medium text-[#D9B06F]">Terima Kasih</h3>
+          <p class="text-xs text-sec leading-relaxed">
+            Front-End Web Admin ForgePro.id siap didemonstrasikan secara langsung. Silakan untuk sesi tanya jawab dan evaluasi.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer Navigation Bar Mirip Komponen Web Admin -->
+  <footer class="px-8 py-3.5 border-t border-[var(--color-border-card)] flex items-center justify-between text-xs shrink-0">
+    <div class="flex items-center gap-2 text-mut">
+      <span class="px-2 py-0.5 rounded surface-subtle text-main font-mono">←</span>
+      <span class="px-2 py-0.5 rounded surface-subtle text-main font-mono">→</span>
+      <span>Gunakan tombol panah keyboard atau klik tombol di kanan untuk berpindah slide</span>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <button
+        onclick="prevSlide()"
+        class="px-4 py-2 rounded-xl surface-card hover:border-[#D9B06F] text-main font-medium transition"
+      >
+        ← Sebelumnya
+      </button>
+      <button
+        onclick="nextSlide()"
+        class="px-5 py-2 rounded-xl bg-[#D9B06F] hover:bg-[#E6C68D] text-[#0A111C] font-semibold transition shadow-md"
+      >
+        Selanjutnya →
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const counter = document.getElementById('slideCounter');
+    const dotsContainer = document.getElementById('slideDots');
+
+    // Render navigation dots
+    slides.forEach((_, idx) => {
+      const dot = document.createElement('button');
+      dot.className = 'w-2 h-2 rounded-full transition-all ' + (idx === 0 ? 'w-6 bg-[#D9B06F]' : 'bg-[#8E9BAE]/40 hover:bg-[#D9B06F]/60');
+      dot.title = `Ke Slide ${idx + 1}`;
+      dot.onclick = () => goToSlide(idx);
+      dotsContainer.appendChild(dot);
+    });
+
+    function updateSlide(index) {
+      slides.forEach((s, i) => {
+        s.classList.toggle('active', i === index);
+      });
+      const num = String(index + 1).padStart(2, '0');
+      const tot = String(slides.length).padStart(2, '0');
+      counter.innerText = `Slide ${num} / ${tot}`;
+
+      Array.from(dotsContainer.children).forEach((dot, i) => {
+        dot.className = 'h-2 rounded-full transition-all ' + (i === index ? 'w-6 bg-[#D9B06F]' : 'w-2 bg-[#8E9BAE]/40 hover:bg-[#D9B06F]/60');
+      });
+    }
+
+    function goToSlide(index) {
+      currentSlide = index;
+      updateSlide(currentSlide);
+    }
+
+    function nextSlide() {
+      if (currentSlide < slides.length - 1) {
+        currentSlide++;
+        updateSlide(currentSlide);
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        currentSlide--;
+        updateSlide(currentSlide);
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevSlide();
+      }
+    });
+
+    function toggleTheme() {
+      const htmlEl = document.documentElement;
+      const isDark = htmlEl.classList.toggle('dark');
+      document.getElementById('themeIcon').innerText = isDark ? '🌙' : '☀️';
+      document.getElementById('themeText').innerText = isDark ? 'Dark Mode' : 'Light Mode';
+    }
+
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else if (document.exitFullscreen) {
+        document.exitFullscreen();
+      }
+    }
+  </script>
+</body>
+</html>

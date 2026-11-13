@@ -447,15 +447,20 @@ export function AdminManagementPage() {
           </div>
 
           <div className="text-xs text-content-muted">
-            <span>19 Okt 2026, 13:40 WIB · </span>
-            <button
-              type="button"
-              onClick={() => navigate('/log-aktivitas')}
-              className="text-content-muted hover:text-content-primary transition-colors inline-flex items-center gap-1"
-            >
-              <span>Lihat log aktivitas</span>
-              <span>&rarr;</span>
-            </button>
+            <span>19 Okt 2026, 13:40 WIB</span>
+            {false && (
+              <>
+                <span> · </span>
+                <button
+                  type="button"
+                  onClick={() => navigate('/log-aktivitas')}
+                  className="text-content-muted hover:text-content-primary transition-colors inline-flex items-center gap-1"
+                >
+                  <span>Lihat log aktivitas</span>
+                  <span>&rarr;</span>
+                </button>
+              </>
+            )}
           </div>
         </Card>
       </div>

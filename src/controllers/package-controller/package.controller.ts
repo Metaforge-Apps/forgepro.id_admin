@@ -8,6 +8,8 @@ import {
   PACKAGE_TIERS,
 } from './package.types';
 import { activityController } from '../activity-controller/activity.controller';
+import { packageApi } from '../../services/api/packageApi';
+import { isMockMode } from '../../services/api/apiClient';
 
 const STORAGE_KEY = 'forgepro_packages_v3';
 
@@ -130,6 +132,22 @@ export class PackageController {
   constructor() {
     this.packages = this.loadFromStorage();
     this.rules = [...INITIAL_PACKAGE_RULES];
+    if (typeof window !== 'undefined' && !isMockMode()) {
+      void this.syncWithBackend();
+    }
+  }
+
+  public async syncWithBackend(): Promise<void> {
+    if (isMockMode()) return;
+    try {
+      const remotePackages = await packageApi.getPackages();
+      if (Array.isArray(remotePackages) && remotePackages.length > 0) {
+        this.packages = remotePackages;
+        this.notify();
+      }
+    } catch (err) {
+      console.warn('[PackageController] Gagal sinkronisasi dengan Cloud Run, menggunakan cache lokal:', err);
+    }
   }
 
   private loadFromStorage(): PricingPackageItem[] {
@@ -265,6 +283,16 @@ export class PackageController {
     this.packages = [...this.packages, newPkg];
     if (isFeatured) this.clearFeaturedExcept(newPkg.id);
     this.notify();
+
+    if (!isMockMode()) {
+      packageApi
+        .createPackage(payload)
+        .then(() => this.syncWithBackend())
+        .catch((err) => {
+          console.warn('[PackageController] Gagal POST paket ke Cloud Run:', err);
+        });
+    }
+
     activityController.logActivity({
       source: 'Admin Produk',
       category: 'Paket',
@@ -318,6 +346,15 @@ export class PackageController {
       const saved = updatedItem as PricingPackageItem;
       if (saved.isFeatured) this.clearFeaturedExcept(saved.id);
       this.notify();
+
+      if (!isMockMode() && !id.startsWith('pkg-')) {
+        packageApi
+          .updatePackage(id, payload, saved)
+          .catch((err) => {
+            console.warn('[PackageController] Gagal PUT paket ke Cloud Run:', err);
+          });
+      }
+
       activityController.logActivity({
         source: 'Admin Produk',
         category: 'Paket',

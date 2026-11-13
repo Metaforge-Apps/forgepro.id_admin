@@ -69,7 +69,8 @@ export function App() {
 
               {/* Halaman Sistem & Profil Admin Utama */}
               <Route path="/manajemen-admin" element={<AdminManagementPage />} />
-              <Route path="/log-aktivitas" element={<ActivityLogsPage />} />
+              {/* Dihide sementara: Redirect /log-aktivitas ke /dashboard */}
+              <Route path="/log-aktivitas" element={false ? <ActivityLogsPage /> : <Navigate to="/dashboard" replace />} />
               <Route path="/pengaturan" element={<SettingsPage />} />
               <Route path="/profil" element={<AdminProfilePage />} />
             </Route>

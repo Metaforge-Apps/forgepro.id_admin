@@ -56,12 +56,13 @@ export const NAVIGATION_SECTIONS: NavigationSection[] = [
         path: '/manajemen-admin',
         icon: 'Users',
       },
-      {
-        id: 'log-aktivitas',
-        label: 'Log Aktivitas & Webhook',
-        path: '/log-aktivitas',
-        icon: 'FileText',
-      },
+      // Dihide sementara (disimpan untuk kebutuhan masa depan):
+      // {
+      //   id: 'log-aktivitas',
+      //   label: 'Log Aktivitas & Webhook',
+      //   path: '/log-aktivitas',
+      //   icon: 'FileText',
+      // },
       {
         id: 'pengaturan',
         label: 'Pengaturan',

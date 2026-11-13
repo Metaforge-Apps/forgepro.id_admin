@@ -4,8 +4,9 @@
  * Mendukung mode LIVE (VITE_USE_MOCK=false) dan MOCK fallback (VITE_USE_MOCK=true).
  */
 
-const API_BASE_URL =
-  import.meta.env.VITE_API_URL !== undefined
+const API_BASE_URL = import.meta.env.DEV
+  ? ''
+  : import.meta.env.VITE_API_URL !== undefined
     ? import.meta.env.VITE_API_URL
     : 'https://forgepro-625134443444.asia-southeast1.run.app';
 

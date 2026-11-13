@@ -11,6 +11,8 @@ import {
 } from './style.types';
 import { INITIAL_SUIT_STYLES } from './style.seed';
 import { activityController } from '../activity-controller/activity.controller';
+import { styleApi } from '../../services/api/styleApi';
+import { isMockMode } from '../../services/api/apiClient';
 
 export { INITIAL_SUIT_STYLES };
 
@@ -58,6 +60,22 @@ export class StyleController {
     const stored = this.loadFromStorage();
     this.styles = stored.styles;
     this.lastUpdated = stored.lastUpdated;
+    if (typeof window !== 'undefined' && !isMockMode()) {
+      void this.syncWithBackend();
+    }
+  }
+
+  public async syncWithBackend(): Promise<void> {
+    if (isMockMode()) return;
+    try {
+      const remoteStyles = await styleApi.getStyles();
+      if (Array.isArray(remoteStyles) && remoteStyles.length > 0) {
+        this.styles = remoteStyles;
+        this.notify();
+      }
+    } catch (err) {
+      console.warn('[StyleController] Gagal sinkronisasi dengan Cloud Run, menggunakan cache lokal:', err);
+    }
   }
 
   private defaults(): StoredStyles {
@@ -211,6 +229,15 @@ export class StyleController {
 
     this.styles = [newItem, ...this.styles];
     this.notify();
+
+    if (!isMockMode()) {
+      styleApi
+        .createStyle({ ...payload, id })
+        .catch((err) => {
+          console.warn('[StyleController] Gagal POST style ke Cloud Run:', err);
+        });
+    }
+
     activityController.logActivity({
       source: 'Admin Produk',
       category: 'Katalog',
@@ -251,6 +278,15 @@ export class StyleController {
     if (updatedItem) {
       const saved: SuitStyleItem = updatedItem;
       this.notify();
+
+      if (!isMockMode()) {
+        styleApi
+          .updateStyle(id, payload, saved)
+          .catch((err) => {
+            console.warn('[StyleController] Gagal PUT style ke Cloud Run:', err);
+          });
+      }
+
       activityController.logActivity({
         source: 'Admin Produk',
         category: 'Katalog',
@@ -275,6 +311,15 @@ export class StyleController {
     const deleted = this.styles.length < initialLen;
     if (deleted) {
       this.notify();
+
+      if (!isMockMode()) {
+        styleApi
+          .deleteStyle(id)
+          .catch((err) => {
+            console.warn('[StyleController] Gagal DELETE style di Cloud Run:', err);
+          });
+      }
+
       activityController.logActivity({
         source: 'Admin Utama',
         category: 'Katalog',
